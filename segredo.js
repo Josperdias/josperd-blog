@@ -758,7 +758,8 @@ window.SegredoArte = {"so":{"caixa":[424,676,124,163],"papel":"M432.5 692.5L430.
     return svg(c[2] * z, c[3] * z, c.join(' '), baixo + '<path d="' + a.papel + '" transform="translate(' + sombra + ' ' + sombra * 1.4 + ')" opacity="' + (escura || .28) + '" fill="#001a36" stroke="#001a36" stroke-width="2.4" stroke-linejoin="round"/><path d="' + a.papel + '" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' + a.tracos.map(function (d, i) { return '<path class="t" d="' + d + '" fill="#121212"' + (i ? ' visibility="hidden"' : '') + '/>'; }).join(''));
   }
   /* quantos px vale uma unidade do desenho; em pé, sobra céu para o Congresso */
-  function tamanho(W, H) { var barra = document.querySelector('.barra-site'), alto = barra ? barra.offsetHeight : 0; return Math.min(W / 300, (H - alto - 14) / 350, 2.7, W < H ? H / 627 : 9); } /* em pé: tudo diminui junto, e o prédio guarda a altura mesmo com a barra do navegador */
+  /* a mesma conta da cena original, que deixa no alto o espaço de uma barra: 76, ou 112 no celular (64 deitado) */
+  function tamanho(W, H) { var alto = W > 920 ? 76 : W >= 540 && H <= 480 ? 64 : 112; return Math.min(W / 300, (H - alto - 14) / 350, 2.7, W < H ? H / 540 : 9); }
   function Teatro(A, som) {
     var T = this; T.A = A; T.som = som; T.vivo = true; T.calmo = false; /* só abre a pedido, então anima mesmo com as animações do sistema desligadas (comum nos PCs do trabalho, por desempenho) */ T.mudo = false; T.base = 0; T.traco = -1;
     T.el = document.createElement('div'); T.el.className = 'sg'; T.el.innerHTML = '<style>' + ESTILO + '</style>'; document.body.appendChild(T.el);
