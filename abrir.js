@@ -1,14 +1,21 @@
 /* Liga o nome do rodapé da página inicial do blog. */
 (function () {
-  /* a versão exata da cena: ao mudar segredo.js ou segredo.mp3, publique e troque este número pelo do novo commit */
-  var versao = '47f9432dcdc5e2f5067006484545f6bdb0892171', base = document.currentScript.src.replace(/@[^\/]*\/abrir\.js.*$/, '@' + versao + '/');
+  /* a cena vem da versão escrita em versao.txt (o número do commit). Para atualizar: publique a cena e depois troque o número lá; o tema do blog não muda.
+     Se o versao.txt não responder em 2,5 s, vale a versão abaixo. */
+  var versao = 'eb2080c4d15beb0f16a5806ef419fc665eb757c1', raiz = document.currentScript.src.replace(/@[^\/]*\/abrir\.js.*$/, '@');
+  function qual() {
+    return new Promise(function (ok) {
+      setTimeout(function () { ok(versao); }, 2500); if (!window.fetch) return ok(versao);
+      fetch('https://raw.githubusercontent.com/Josperdias/josperd-blog/main/versao.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) { x = x.trim(); ok(/^[0-9a-f]{40}$/.test(x) ? x : versao); }, function () { ok(versao); });
+    });
+  }
   function ligar() {
     var nome = document.querySelector('.site-infonbt a'), toques = 0, ultimo = 0, pronto = null;
     if (!nome || nome.hasAttribute('data-segredo') || location.pathname !== '/' || !window.Promise) return;
-    nome.setAttribute('data-segredo', 'sim'); window.JosperdCena = base;
+    nome.setAttribute('data-segredo', 'sim');
     function preparar() {
       if (!pronto) {
-        pronto = new Promise(function (ok, erro) { var s = document.createElement('script'); s.src = base + 'segredo.js'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); var a = new Audio(base + 'segredo.mp3'); a.preload = 'auto'; });
+        pronto = qual().then(function (v) { return new Promise(function (ok, erro) { var base = window.JosperdCena = raiz + v + '/', s = document.createElement('script'); s.src = base + 'segredo.js'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); var a = new Audio(base + 'segredo.mp3'); a.preload = 'auto'; }); });
         pronto['catch'](function () { pronto = null; });
       }
       return pronto;
