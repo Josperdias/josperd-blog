@@ -376,6 +376,8 @@ window.SegredoArte = {"so":{"caixa":[424,676,124,163],"papel":"M432.5 692.5L430.
     var u = dpr / m, teto = -this.y0 / m, raio = 318 * z * u, livre = C - raio + this.x0 / m, B = this.B = {};
     B.lado = livre >= 8.6; B.largo = B.lado && livre >= 13.4; B.w = B.largo ? 14 : 10; B.vao = B.largo ? 1 : 0;
     B.yp = B.lado ? L - 4 : Math.max(chao(teto + 5), L - Math.ceil(raio) - 2); B.T = A.prende(chao(B.yp - teto - 1.4), 3, 7);
+    /* em pé, com a barra do navegador na tela, sobra pouco céu: as torres usam a folga de cima e, se preciso, o Congresso desce até duas fileiras, para elas terem sempre a altura de 6 ladrilhos */
+    if (!B.lado && B.T < 6) { while (B.yp - teto - .5 < 6 && B.yp < L - Math.ceil(raio)) B.yp++; B.T = A.prende(chao(B.yp - teto - .5), 3, 6); }
     B.x0 = B.lado ? Math.max(0, Math.round((livre - B.w) / 2)) : Math.max(0, Math.round((C - B.w) / 2)); B.teto = teto;
     B.cup = B.x0 + B.vao + 2; B.tor = B.x0 + 2 * B.vao + 4; B.cam = B.x0 + 3 * B.vao + 8; B.a = B.x0; B.b = B.x0 + B.w;
     /* cada ladrilho: o que é, que peça tem, de que lado começa e em que batida gira */
