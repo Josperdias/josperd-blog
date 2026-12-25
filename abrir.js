@@ -2,7 +2,7 @@
 (function () {
   /* a cena vem da versão escrita em versao.txt (o número do commit). Para atualizar: publique a cena e depois troque o número lá; o tema do blog não muda.
      Se o versao.txt não responder em 2,5 s, vale a versão abaixo. */
-  var versao = 'eb2080c4d15beb0f16a5806ef419fc665eb757c1', raiz = document.currentScript.src.replace(/@[^\/]*\/abrir\.js.*$/, '@');
+  var versao = 'f0ca3d40b29c785636cb8f8dbeff0ba76f510ce6', raiz = document.currentScript.src.replace(/@[^\/]*\/abrir\.js.*$/, '@');
   function qual() {
     return new Promise(function (ok) {
       setTimeout(function () { ok(versao); }, 2500); if (!window.fetch) return ok(versao);
