@@ -1,3 +1,5 @@
+/* o atalho escondido do tema passava da largura do celular e deixava a página maior que a tela */
+(function () { var e = document.createElement('style'); e.textContent = '.screen-reader-text:not(:focus){left:0;max-width:100%}'; document.head.appendChild(e); })();
 /* Paredes de ladrilhos do site.
    Parede: um <canvas> dividido em ladrilhos que viram em 3D. Uma "cena" é um desenho do tamanho da parede;
    cada ladrilho mostra o seu pedaço e, ao virar, passa a mostrar o pedaço de outra cena.
@@ -756,7 +758,7 @@ window.SegredoArte = {"so":{"caixa":[424,676,124,163],"papel":"M432.5 692.5L430.
     return svg(c[2] * z, c[3] * z, c.join(' '), baixo + '<path d="' + a.papel + '" transform="translate(' + sombra + ' ' + sombra * 1.4 + ')" opacity="' + (escura || .28) + '" fill="#001a36" stroke="#001a36" stroke-width="2.4" stroke-linejoin="round"/><path d="' + a.papel + '" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' + a.tracos.map(function (d, i) { return '<path class="t" d="' + d + '" fill="#121212"' + (i ? ' visibility="hidden"' : '') + '/>'; }).join(''));
   }
   /* quantos px vale uma unidade do desenho; em pé, sobra céu para o Congresso */
-  function tamanho(W, H) { var barra = document.querySelector('.barra-site'), alto = barra ? barra.offsetHeight : 0; return Math.min(W / 300, (H - alto - 14) / 350, 2.7, W < H ? H / 540 : 9); }
+  function tamanho(W, H) { var barra = document.querySelector('.barra-site'), alto = barra ? barra.offsetHeight : 0; return Math.min(W / 300, (H - alto - 14) / 350, 2.7, W < H ? H / 627 : 9); } /* em pé: tudo diminui junto, e o prédio guarda a altura mesmo com a barra do navegador */
   function Teatro(A, som) {
     var T = this; T.A = A; T.som = som; T.vivo = true; T.calmo = false; /* só abre a pedido, então anima mesmo com as animações do sistema desligadas (comum nos PCs do trabalho, por desempenho) */ T.mudo = false; T.base = 0; T.traco = -1;
     T.el = document.createElement('div'); T.el.className = 'sg'; T.el.innerHTML = '<style>' + ESTILO + '</style>'; document.body.appendChild(T.el);
