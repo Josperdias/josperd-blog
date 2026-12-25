@@ -1,6 +1,7 @@
 /* Liga o nome do rodapé da página inicial do blog. */
 (function () {
-  var base = document.currentScript.src.replace(/abrir\.js.*$/, '');
+  /* a versão exata da cena: ao mudar segredo.js ou segredo.mp3, publique e troque este número pelo do novo commit */
+  var versao = '47f9432dcdc5e2f5067006484545f6bdb0892171', base = document.currentScript.src.replace(/@[^\/]*\/abrir\.js.*$/, '@' + versao + '/');
   function ligar() {
     var nome = document.querySelector('.site-infonbt a'), toques = 0, ultimo = 0, pronto = null;
     if (!nome || nome.hasAttribute('data-segredo') || location.pathname !== '/' || !window.Promise) return;
